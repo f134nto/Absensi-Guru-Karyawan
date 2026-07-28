@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Absensi MTs Ma'arif NU 1 Wangon</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spring: '#89DA69',
+                        springdark: '#6eb850',
+                        forest: '#0f2b1d',
+                        forestlight: '#173e2b',
+                        mist: '#90AFC5',
+                        mistlight: '#A7C4D9',
+                        mistdark: '#212E36',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bg-spring-gradient {
+            background: linear-gradient(135deg, #0f2b1d 0%, #173e2b 100%);
+        }
+        .crisp-logo {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            object-fit: contain;
+        }
+        input, select, textarea, button {
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-spring selection:text-forest">
+
+    <!-- Header Navbar -->
+    <header class="bg-spring-gradient text-white shadow-lg sticky top-0 z-50 border-b border-spring/30">
+        <div class="max-w-7xl mx-auto px-3.5 py-3 sm:py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-1 rounded-2xl shadow-md border-2 border-spring/60 flex-shrink-0 flex items-center justify-center">
+                    <img id="schoolLogo" 
+                         src="https://lh3.googleusercontent.com/d/1SIRVl9zRn2iIA3YvpFbYExb8SQjSx9n-" 
+                         onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1SIRVl9zRn2iIA3YvpFbYExb8SQjSx9n-';" 
+                         alt="Logo MTs Ma'arif NU 1 Wangon" 
+                         class="w-12 h-12 sm:w-16 sm:h-16 crisp-logo drop-shadow-sm">
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                        ABSENSI GURU & KARYAWAN
+                    </h1>
+                    <p class="text-spring text-[11px] sm:text-xs font-bold tracking-wide uppercase mt-0.5">
+                        MTs MA'ARIF NU 1 WANGON — 2026/2027
+                    </p>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 bg-spring/20 text-spring px-3 py-1.5 rounded-xl text-xs font-bold border border-spring/30">
+                <i class="fa-solid fa-calendar-check"></i> TP 2026/2027
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Dashboard -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 w-full flex-grow space-y-6">
+        
+        <!-- Stats Widgets -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Total Pegawai</p>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-0.5" id="statTotalPegawai">49</h3>
+                </div>
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm sm:text-lg">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Presensi Masuk</p>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-forest mt-0.5" id="statPresensiMasuk">0</h3>
+                </div>
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-spring/20 text-forest flex items-center justify-center text-sm sm:text-lg font-bold">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Hadir</p>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5" id="statHadir">0</h3>
+                </div>
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm sm:text-lg">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Ijin/Sakit/DL</p>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-500 mt-0.5" id="statIjinSakit">0</h3>
+                </div>
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-sm sm:text-lg">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- FORM INPUT PRESENSI (BACKGROUND MIST #90AFC5) -->
+            <section class="lg:col-span-5 bg-mist text-mistdark rounded-3xl shadow-xl border border-mistlight/50 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5 pb-3 border-b border-mistdark/15">
+                        <h2 class="text-base sm:text-lg font-extrabold text-mistdark flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-forest"></i> Form Presensi Mobile
+                        </h2>
+                        <span class="text-[11px] font-bold bg-white/60 text-mistdark px-2.5 py-1 rounded-lg shadow-sm">HP Friendly</span>
+                    </div>
+
+                    <form id="attendanceForm" onsubmit="saveAttendance(event)" class="space-y-4">
+                        
+                        <!-- Pilih Nama -->
+                        <div>
+                            <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">Nama Lengkap Guru / Karyawan</label>
+                            <div class="relative">
+                                <select id="namaSelect" onchange="autoFillPegawai()" required class="w-full pl-10 pr-4 py-3 bg-white text-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest font-semibold text-sm shadow-sm border-0">
+                                    <option value="">-- Pilih Nama Anda --</option>
+                                    <!-- Options generated by JS -->
+                                </select>
+                                <i class="fa-solid fa-user-check text-slate-400 absolute left-3.5 top-3.5 text-base"></i>
+                            </div>
+                        </div>
+
+                        <!-- Grid NIP & Jabatan -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">NIP / NUPTK</label>
+                                <input type="text" id="nip" placeholder="Auto..." readonly class="w-full px-3 py-2.5 bg-white/70 text-slate-700 rounded-xl text-xs font-bold border-0">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">Jabatan</label>
+                                <select id="jabatan" class="w-full px-3 py-2.5 bg-white text-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest font-bold text-xs border-0 shadow-sm">
+                                    <option value="Guru">Guru</option>
+                                    <option value="Karyawan">Karyawan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Status Presensi & Absensi -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">Presensi</label>
+                                <select id="presensi" class="w-full px-3 py-2.5 bg-white text-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest font-extrabold text-xs border-0 shadow-sm">
+                                    <option value="Hadir" class="text-emerald-700">Hadir</option>
+                                    <option value="Ijin" class="text-amber-700">Ijin</option>
+                                    <option value="Sakit" class="text-rose-700">Sakit</option>
+                                    <option value="Keterangan" class="text-blue-700">Keterangan / DL</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">Absensi</label>
+                                <div class="grid grid-cols-2 gap-1 bg-white/60 p-1 rounded-xl shadow-inner">
+                                    <label class="flex items-center justify-center py-2 rounded-lg cursor-pointer text-xs font-extrabold transition has-[:checked]:bg-forest has-[:checked]:text-spring text-slate-700">
+                                        <input type="radio" name="absensi" value="Berangkat" checked class="hidden">
+                                        <span>Berangkat</span>
+                                    </label>
+                                    <label class="flex items-center justify-center py-2 rounded-lg cursor-pointer text-xs font-extrabold transition has-[:checked]:bg-rose-600 has-[:checked]:text-white text-slate-700">
+                                        <input type="radio" name="absensi" value="Pulang" class="hidden">
+                                        <span>Pulang</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Catatan -->
+                        <div>
+                            <label class="block text-xs font-bold text-mistdark uppercase tracking-wider mb-1.5">Catatan (Jika Ijin/Sakit/DL)</label>
+                            <textarea id="keterangan" rows="2" placeholder="Tuliskan alasan..." class="w-full px-3 py-2.5 bg-white text-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest text-xs border-0 shadow-sm"></textarea>
+                        </div>
+
+                        <!-- GPS Card Fast Lock -->
+                        <div class="bg-white/80 p-3.5 rounded-2xl shadow-sm border border-white">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-mistdark uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-crosshairs text-rose-600"></i> Lokasi GPS
+                                </span>
+                                <span id="gpsBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Belum Dikunci</span>
+                            </div>
+
+                            <button type="button" onclick="getGPSLocationFast()" class="w-full bg-mistdark hover:bg-black text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-map-pin text-spring"></i> AMBIL TITIK GPS SAYA
+                            </button>
+
+                            <input type="hidden" id="latitude">
+                            <input type="hidden" id="longitude">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-spring hover:bg-springdark text-forest font-extrabold py-3.5 rounded-2xl shadow-lg shadow-black/10 transition-all duration-200 flex items-center justify-center gap-2 text-sm mt-3 active:scale-95">
+                            <i class="fa-solid fa-paper-plane"></i> SIMPAN PRESENSI
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- DASHBOARD LOG TABEL -->
+            <section class="lg:col-span-7 bg-white rounded-3xl shadow-md border border-slate-200/80 p-4 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-slate-100 gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-forest"></i> Log Presensi Realtime
+                            </h2>
+                            <p class="text-xs text-slate-400">Riwayat kehadiran yang masuk hari ini</p>
+                        </div>
+                        <button onclick="exportToCSV()" class="w-full sm:w-auto bg-forest hover:bg-forestlight text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-excel text-spring"></i> Export CSV/Excel
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-100">
+                        <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                            <thead class="bg-slate-100 text-slate-700 uppercase font-bold text-[10px] sm:text-[11px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-2.5 sm:p-3">Waktu</th>
+                                    <th class="p-2.5 sm:p-3">Nama / NIP</th>
+                                    <th class="p-2.5 sm:p-3">Jabatan</th>
+                                    <th class="p-2.5 sm:p-3">Presensi</th>
+                                    <th class="p-2.5 sm:p-3">Absensi</th>
+                                    <th class="p-2.5 sm:p-3">GPS</th>
+                                    <th class="p-2.5 sm:p-3">Ket.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody" class="divide-y divide-slate-100">
+                                <!-- Data JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
+                    <span>Catatan Masuk: <strong id="totalRecords" class="text-slate-800">0</strong></span>
+                    <button onclick="clearData()" class="text-rose-600 hover:text-rose-800 font-bold hover:underline">Reset Log</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-mist text-mistdark py-4 mt-8 border-t border-mistlight shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 text-center font-bold text-xs sm:text-sm flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                &copy; 2026 MTs Ma'arif NU 1 Wangon
+            </div>
+            <div class="text-[11px] bg-white/50 px-3 py-1 rounded-full font-extrabold text-forest">
+                TP 2026/2027 — Presensi GPS Mobile
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const MASTER_PEGAWAI = [
+            {"nama": "Ahlan,S.Ag", "nip": "-", "jabatan": "Guru"},
+            {"nama": "S.Enny Musrifa M,S.Pd", "nip": "197512162005012000", "jabatan": "Guru"},
+            {"nama": "Siti Mukromah,S.Ag.", "nip": "197711262007012000", "jabatan": "Guru"},
+            {"nama": "Retno Susilowati,S.H", "nip": "197603282007102000", "jabatan": "Guru"},
+            {"nama": "Latifatul Munawaroh, S.Pd.I., M.Pd.", "nip": "1980031620071020003", "jabatan": "Guru"},
+            {"nama": "Rita Rosdiana,S.Pd", "nip": "197812092007102002", "jabatan": "Guru"},
+            {"nama": "Ipung Purwanti,ST", "nip": "197909052007102000", "jabatan": "Guru"},
+            {"nama": "Laela Nur Latifah, S. Pd", "nip": "198202112007012005", "jabatan": "Guru"},
+            {"nama": "Srie Kuntari,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Imam Zaenudin,S.Pd.I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Samsudin,S.H.I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Sugiro,S.Pd.I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Slamet,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Winarsih,S.Ag", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Karsono,S.Pt", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Waniti,S.Ag", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Fitrianto Puji Pangarso, S.Kom.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Purbayu Budi Santosa, S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Siti Lestari,S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Wahyu Ushulludin, S.Th.I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Aziz Kuntoro, S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Kurniawan Aji Sularsono, S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Istikowati,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "SAFRIAH, S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Agus Rahmat,S.H.I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Lia Soviani,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Umi Habibah, S.Pd.I.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Arif Irfanudin,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Emi Astuti, SE", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Fatma Hidayatutsani,S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Endah Lesatari, S.Pd.I.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Asep Sugianto S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Yogi Bayun Wiasih, S. Pd. I", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Farid Wujdi, S.Si", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Ramadhenthy Ahlan, S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Leonita Pramuda Wardani, S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Arif Puji Santoso, S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Hanifah, S.Pd", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Putri Hasna Nida Nandini, S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Laili Latifah, S.Pd.", "nip": "-", "jabatan": "Guru"},
+            {"nama": "Muh. Muhafid", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Nurrohmah", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Lely Subhan", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Samingun, S.AP", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Danang Setiawan HP", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Muhyidin", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Maksum Slamet", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Mustofa", "nip": "-", "jabatan": "Karyawan"},
+            {"nama": "Iswandi", "nip": "-", "jabatan": "Karyawan"}
+        ];
+
+        let attendanceData = JSON.parse(localStorage.getItem('mts_presensi_2026')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initNamaDropdown();
+            renderTable();
+        });
+
+        function initNamaDropdown() {
+            const select = document.getElementById('namaSelect');
+            MASTER_PEGAWAI.forEach((pegawai, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = pegawai.nama;
+                select.appendChild(opt);
+            });
+            document.getElementById('statTotalPegawai').innerText = MASTER_PEGAWAI.length;
+        }
+
+        function autoFillPegawai() {
+            const index = document.getElementById('namaSelect').value;
+            if (index !== "") {
+                const p = MASTER_PEGAWAI[index];
+                document.getElementById('nip').value = p.nip;
+                document.getElementById('jabatan').value = p.jabatan;
+            } else {
+                document.getElementById('nip').value = "";
+            }
+        }
+
+        // =========================================================
+        // FITUR PENGUNCIAN GPS CEPAT (FAST LOCK GPS HP)
+        // =========================================================
+        function getGPSLocationFast() {
+            const gpsBadge = document.getElementById('gpsBadge');
+            
+            if (!("geolocation" in navigator)) {
+                alert("Browser HP Anda tidak mendukung fitur lokasi GPS.");
+                return;
+            }
+
+            gpsBadge.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mengunci...`;
+            gpsBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 animate-pulse";
+
+            // Coba ambil lokasi cepat dengan caching (MaximumAge)
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+
+                    document.getElementById('latitude').value = userLat;
+                    document.getElementById('longitude').value = userLng;
+
+                    gpsBadge.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Terkunci`;
+                    gpsBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+                },
+                (error) => {
+                    // Fallback jika mode cepat gagal -> coba tanpa HighAccuracy
+                    navigator.geolocation.getCurrentPosition(
+                        (fallbackPos) => {
+                            const userLat = fallbackPos.coords.latitude;
+                            const userLng = fallbackPos.coords.longitude;
+
+                            document.getElementById('latitude').value = userLat;
+                            document.getElementById('longitude').value = userLng;
+
+                            gpsBadge.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Terkunci`;
+                            gpsBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+                        },
+                        (err) => {
+                            gpsBadge.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Gagal`;
+                            gpsBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+                            
+                            alert("GPS Gagal Terkunci!\n\nLangkah Bantuan:\n1. Pastikan fitur 'Lokasi/GPS' di Atas HP sudah di-ON-kan.\n2. Buka Setelan Browser HP ➔ Setelan Situs ➔ Lokasi ➔ Pilih 'Izinkan'.");
+                        },
+                        { enableHighAccuracy: false, timeout: 8000 }
+                    );
+                },
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 30000 } // Fast cache 30 detik
+            );
+        }
+
+        function saveAttendance(e) {
+            e.preventDefault();
+
+            const selectIndex = document.getElementById('namaSelect').value;
+            if (selectIndex === "") {
+                alert("Pilih Nama Pegawai terlebih dahulu!");
+                return;
+            }
+
+            const lat = document.getElementById('latitude').value;
+            const lng = document.getElementById('longitude').value;
+
+            if (!lat || !lng) {
+                if (!confirm("Titik GPS belum terkunci. Simpan presensi tanpa lokasi GPS?")) {
+                    return;
+                }
+            }
+
+            const pegawai = MASTER_PEGAWAI[selectIndex];
+            const now = new Date();
+            const timeString = now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            const newEntry = {
+                id: Date.now(),
+                waktu: timeString,
+                nama: pegawai.nama,
+                nip: document.getElementById('nip').value || pegawai.nip,
+                jabatan: document.getElementById('jabatan').value,
+                presensi: document.getElementById('presensi').value,
+                absensi: document.querySelector('input[name="absensi"]:checked').value,
+                keterangan: document.getElementById('keterangan').value || '-',
+                lat: lat,
+                lng: lng
+            };
+
+            attendanceData.unshift(newEntry);
+            localStorage.setItem('mts_presensi_2026', JSON.stringify(attendanceData));
+
+            // Reset Form & UI
+            document.getElementById('attendanceForm').reset();
+            document.getElementById('gpsBadge').innerText = "Belum Dikunci";
+            document.getElementById('gpsBadge').className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700";
+            document.getElementById('latitude').value = "";
+            document.getElementById('longitude').value = "";
+
+            renderTable();
+            alert("Presensi berhasil disimpan!");
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('attendanceTableBody');
+            tbody.innerHTML = '';
+
+            document.getElementById('totalRecords').innerText = attendanceData.length;
+            document.getElementById('statPresensiMasuk').innerText = attendanceData.length;
+
+            let countHadir = 0;
+            let countIjinSakit = 0;
+
+            if (attendanceData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 font-medium">Belum ada riwayat presensi hari ini.</td></tr>`;
+                document.getElementById('statHadir').innerText = 0;
+                document.getElementById('statIjinSakit').innerText = 0;
+                return;
+            }
+
+            attendanceData.forEach(item => {
+                if (item.presensi === 'Hadir') countHadir++;
+                else countIjinSakit++;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+
+                const badgePresensi = {
+                    'Hadir': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                    'Ijin': 'bg-amber-100 text-amber-800 border-amber-200',
+                    'Sakit': 'bg-rose-100 text-rose-800 border-rose-200',
+                    'Keterangan': 'bg-blue-100 text-blue-800 border-blue-200'
+                }[item.presensi] || 'bg-slate-100';
+
+                const badgeAbsensi = item.absensi === 'Berangkat' 
+                    ? 'bg-spring/30 text-forest font-bold' 
+                    : 'bg-rose-50 text-rose-700 font-bold';
+
+                const mapsLink = (item.lat && item.lng)
+                    ? `<a href="https://maps.google.com/?q=${item.lat},${item.lng}" target="_blank" class="text-blue-600 hover:underline inline-flex items-center gap-1 font-extrabold"><i class="fa-solid fa-location-dot text-rose-500"></i> Peta</a>`
+                    : `<span class="text-slate-400 italic">Tanpa GPS</span>`;
+
+                tr.innerHTML = `
+                    <td class="p-2.5 sm:p-3 text-[11px] font-semibold text-slate-500 whitespace-nowrap">${item.waktu}</td>
+                    <td class="p-2.5 sm:p-3">
+                        <div class="font-bold text-slate-800 text-xs">${item.nama}</div>
+                        <div class="text-[10px] text-slate-400">NIP: ${item.nip}</div>
+                    </td>
+                    <td class="p-2.5 sm:p-3 text-xs font-medium">${item.jabatan}</td>
+                    <td class="p-2.5 sm:p-3"><span class="px-2 py-0.5 rounded border text-[10px] sm:text-[11px] font-bold ${badgePresensi}">${item.presensi}</span></td>
+                    <td class="p-2.5 sm:p-3"><span class="px-2 py-0.5 rounded text-[10px] sm:text-[11px] ${badgeAbsensi}">${item.absensi}</span></td>
+                    <td class="p-2.5 sm:p-3 text-xs">${mapsLink}</td>
+                    <td class="p-2.5 sm:p-3 text-xs max-w-xs truncate text-slate-500">${item.keterangan}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('statHadir').innerText = countHadir;
+            document.getElementById('statIjinSakit').innerText = countIjinSakit;
+        }
+
+        function exportToCSV() {
+            if(attendanceData.length === 0) {
+                alert("Tidak ada data presensi untuk di-export!");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Waktu,Nama,NIP,Jabatan,Presensi,Absensi,Keterangan,Latitude,Longitude\n";
+
+            attendanceData.forEach(row => {
+                csvContent += `"${row.waktu}","${row.nama}","${row.nip}","${row.jabatan}","${row.presensi}","${row.absensi}","${row.keterangan}","${row.lat}","${row.lng}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `ABSENSI_MTS_MAARIF_NU_1_WANGON_2026.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearData() {
+            if(confirm("Apakah Anda yakin ingin menghapus seluruh log riwayat presensi hari ini?")) {
+                localStorage.removeItem('mts_presensi_2026');
+                attendanceData = [];
+                renderTable();
+            }
+        }
+    </script>
+</body>
+</html>
